@@ -126,7 +126,7 @@ dialog{margin-bottom:0!important;width:100%!important;max-width:100%!important;b
 .rows button.p{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:0;background:none;text-align:left;padding:12px 0;min-height:68px}
 .rows .t{flex:1;overflow-wrap:anywhere;line-height:1.25;font-weight:600}.rows small{display:block;color:var(--soft);font-weight:400;font-size:16px}.rows .num{font-size:22px;white-space:nowrap}
 /* Receipt row: one short line that opens to its items. Used by utang and by sales */
-.rp{padding:4px 14px 6px}.rp button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px}.rp svg{width:26px;height:26px;stroke-width:2}.fold{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;margin-top:16px;padding:0 14px;font-weight:700;text-align:left}.fold svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fold[aria-expanded=true] svg{transform:rotate(180deg)}.recs{display:grid;gap:10px}.rec{border:1.5px solid var(--edge);border-radius:var(--r2);overflow:hidden}
+.rp{padding:4px 14px 6px}.rp button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px}.rp svg{width:26px;height:26px;stroke-width:2}.fold{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;margin-top:16px;padding:0 14px;font-weight:700;text-align:left}.fold svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fold[aria-expanded=true] svg{transform:rotate(180deg)}#profB button{scroll-margin-top:112px}.recs{display:grid;gap:10px}.rec{border:1.5px solid var(--edge);border-radius:var(--r2);overflow:hidden}
 .rec>button:first-child{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:0;text-align:left;padding:10px 14px;min-height:64px;line-height:1.3}.rec>button[aria-expanded=true]{background:var(--panel)}
 .rec .t{flex:1;overflow-wrap:anywhere}.rec small{display:block;color:var(--soft);font-weight:400;font-size:16px}.rec .num{font-size:22px;white-space:nowrap}.rec .pd{color:#1c7a3d}
 .rec svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.rec [aria-expanded=true] svg{rotate:180deg}
@@ -148,7 +148,7 @@ dialog{margin-bottom:0!important;width:100%!important;max-width:100%!important;b
 .tip{position:fixed;z-index:52;left:16px;right:16px;max-width:460px;margin:auto;background:#fff;color:#1d1a16;border:2px solid #1d1a16;border-radius:var(--r2);padding:14px 16px;display:grid;gap:8px;outline:0}
 .tip .hd{display:flex;justify-content:space-between;align-items:center;min-height:32px}.tip small{font-size:16px;color:var(--soft);font-weight:600}.tip .hd button{margin:-8px -14px -8px 0}
 .tip p{margin:0;font-size:20px;line-height:1.35;font-weight:600}.tip p:has(.k){line-height:1.85;margin:-4px 0}.tip .main{justify-self:end;min-width:110px;font-weight:700;font-size:18px;min-height:48px}
-.k{display:inline-grid;place-items:center;vertical-align:middle;min-width:34px;height:34px;border:1.5px solid #1d1a16;border-radius:8px;background:var(--sign);font-size:24px;line-height:1;margin:-3px 2px 0}.k.q{background:#fff;border-width:2px;font-weight:700;font-size:21px}.k.r,.k.d,.k.w{font-size:18px;padding:0 12px;white-space:nowrap}.k.r{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}.k.d{background:#1d1a16;color:#fff}.k.w{background:#fff;border-color:var(--edge)}
+.k{display:inline-grid;place-items:center;vertical-align:middle;min-width:34px;height:34px;border:1.5px solid #1d1a16;border-radius:8px;background:var(--sign);font-size:24px;line-height:1;margin:-3px 2px 0}.k.q{background:#fff;border-width:2px;font-weight:700;font-size:21px}.k.r,.k.d,.k.w{font-size:18px;padding:0 12px;white-space:nowrap}.k.x{font-size:18px;font-weight:700;white-space:nowrap;background:none;color:var(--red);border:0;padding-left:0;padding-right:0}.k.r{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}.k.d{background:#1d1a16;color:#fff}.k.w{background:#fff;border-color:var(--edge)}
 .sumr{display:flex;justify-content:space-between;gap:10px;margin:0}.sumr b{font-variant-numeric:tabular-nums}h3{margin:6px 0 0;font-size:18px}.hint{margin:0;color:var(--soft);font-size:16px}
 .ph{display:flex;align-items:center;gap:14px;background:var(--sign);color:#1d1a16;padding:10px 16px;position:sticky;top:0;z-index:2}.ph h2{font-size:28px;margin:0;padding-top:4px;outline:0;overflow-wrap:anywhere}
 .back{flex:none;display:flex;align-items:center;gap:4px;background:#fff;color:#1d1a16;border:2px solid #1d1a16;padding:6px 16px 6px 8px;font-weight:700}
@@ -645,7 +645,7 @@ const TL={
  "Sales are kept for 31 days. To keep a day longer, save its picture.": "31 araw lang nakatago ang benta. Kung gusto mong itago nang mas matagal, i-save ang litrato.",
  "No past sales yet.": "Wala pang nakaraang benta.",
  "When they pay, tap {0}": "Kapag magbabayad sila, pindutin ang {0}",
- "To send them their list, tap {0}. Paid utang is left out.": "Para maipadala ang listahan nila, pindutin ang {0}. Hindi kasama ang bayad na.",
+ "People who finished paying are here. Tap to see them.":"Nandito ang mga tapos nang magbayad. Pindutin para makita sila.","If they get utang again, tap {0}":"Kung may utang ulit sila, pindutin ang {0}","If you no longer need their record, tap {0}. It asks first.":"Kung hindi na kailangan ang listahan nila, pindutin ang {0}. Magtatanong muna ito.","To send them their list, tap {0}. Paid utang is left out.": "Para maipadala ang listahan nila, pindutin ang {0}. Hindi kasama ang bayad na.",
  "Tap a record to see its items. You can also make a picture of just that day there.": "Pindutin ang isang tala para makita ang mga item. Puwede ring gumawa roon ng litrato para sa araw na iyon.",
  "Check the list, then tap {0}": "Tingnan muna ang listahan, tapos pindutin ang {0}",
  "Next, choose Save Image to keep it, or your messaging app to send it.": "Pagkatapos, piliin ang Save Image para itago, o ang messaging app para ipadala.",
@@ -871,7 +871,7 @@ function drawProfile(){const p=person(pid);if(!p)return $('profD').close();const
   $('profB').innerHTML=`<div class="whois">${avatar(p,'big')}<div><small>${T(b>0?'Owes you':b<0?'Paid too much':'All paid')}</small><div class="num">${peso(Math.abs(b))}</div>${p.tel?`<a href="tel:${esc(p.tel.replace(/[^+\d]/g,''))}">${esc(p.tel)}</a>`:''}</div></div>
    <div class="row"><button class="main" data-a="pay"${b>0?'':' disabled'}>${T('Pay utang')}</button><button data-a="add">${T('Add utang')}</button></div>${b>0?`<button class="wide" data-a="pic">${PI}${T('Utang picture')}</button>`:''}
    ${p.log.length?`<div class="recs">${[...p.log].sort((x,y)=>y.at-x.at).map(l=>rec(l.id,esc(when(l.at)),l.amt<0?T('Payment'):l.items?count(l.items):esc(l.note||'Utang'),(l.amt<0?'−':'+')+peso(Math.abs(l.amt)),l.items,l.amt,l.amt<0?'pd':'',owes.has(day(l.at))&&l.amt>0?`<div class="rp"><button data-a="daypic" data-t="${l.at}">${PI}${T('Picture of this day')}</button></div>`:'')).join('')}</div>`:''}<button class="plain" data-a="edit">${T('Edit photo, name or number')}</button>${b?'':`<button class="plain del" data-a="gone">${T('Delete person')}</button>`}`}
-function openProfile(id){pid=id;openRec=null;drawProfile();sheet('profD');if(bal(person(id)))visitPop('prof')}
+function openProfile(id){pid=id;openRec=null;drawProfile();sheet('profD');const p=person(id);if(bal(p))visitPop('prof');else if(isPaid(p))visitPop('done')}
 $('owe').onclick=e=>{if(e.target.closest('#paidB')){paidOpen=!paidOpen;drawPeople();return $('paidB').focus()}const b=e.target.closest('[data-p]');if(b)openProfile(b.dataset.p)};
 $('profB').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o)return toggleRec(b,drawProfile);const p=person(pid),a=b.dataset.a;
   if(a==='edit')return openPerson(pid);if(a==='gone')return delPerson(p,m=>toast(m));if(a==='pic')return utangPicture(p);if(a==='daypic')return dayPicture(p,+b.dataset.t);
@@ -1221,6 +1221,7 @@ $('shareBtn').onclick=async()=>{
 // Price list and Utang have short tours that show once, on the first visit. The ? button replays the tour of the page.
 const k=(t,c='')=>`<span class="k ${c}">${t}</span>`;
 // sel = what is lit, tap = the only thing that can be tapped (without it the step has a Next button)
+const paidStep=()=>({sel:'#paidB',text:T('People who finished paying are here. Tap to see them.')});
 const TOURS={
  sell:()=>[
   {sel:'#list .tourItem',tap:'#list .tourItem',text:T('Tap the item the customer is buying.')},
@@ -1234,9 +1235,11 @@ const TOURS={
   {sel:'#newBtn',text:T('To add something new to sell, tap {0}',k(T('Add item'),'d'))},
   {sel:'#salesBtn',text:T('{0} shows what you sold today.',k(T('Sales today'),'w'))}],
  owe:()=>[
-  {sel:book.people.length?'#owe .owed,#owe .rows li:first-child':'#owe h2',text:T('See who owes you and how much. Tap a name to see the items or to pay.')},
+  {sel:book.people.length?'#owe .owed,#owe .owed+.rows li:first-child':'#owe h2',text:T('See who owes you and how much. Tap a name to see the items or to pay.')},
+  paidStep(),
   {sel:'#newBtn',text:T('For old utang in your notebook, tap {0}',k(T('Add person'),'d'))},
-  {sel:'#tSell',up:1,text:T('For new utang, sell first, then tap {0} on the Pay page.',k(T('Utang'),'w'))}],
+  {sel:'#tSell',up:1,text:T('For new utang, sell first, then tap {0} on the Pay page.',k(T('Utang'),'w'))}].filter(shown1),
+ paid:()=>[paidStep()].filter(shown1),
  inst:()=>[instStep()].filter(shown1),
  set:()=>[instStep(),
   {sel:'#syncG',text:T('This shows if both phones have the same list. Without internet, just keep selling. It updates by itself later.')},
@@ -1245,7 +1248,10 @@ const TOURS={
   {sel:'#backBtn',text:T('Tap this every week and send the file to family, in case this phone is lost.')},
   {sel:'#toolG',text:T('Add a whole list at once, or send your prices to someone.')}].filter(shown1),
  // These run inside a pop-up. Buttons that are not there (nothing owed, nothing sold) are skipped
- prof:()=>!bal(person(pid))?[{sel:'#profB [data-a=add]',text:T('To write down their utang, tap {0}',k(T('Add utang'),'w'))}]:[
+ done:()=>[
+  {sel:'#profB [data-a=add]',text:isPaid(person(pid))?T('If they get utang again, tap {0}',k(T('Add utang'),'w')):T('To write down their utang, tap {0}',k(T('Add utang'),'w'))},
+  {sel:'#profB [data-a=gone]',up:1,text:T('If you no longer need their record, tap {0}. It asks first.',k(T('Delete person'),'x'))}].filter(shown1),
+ prof:()=>[
   {sel:'#profB [data-a=pay]:not(:disabled)',text:T('When they pay, tap {0}',k(T('Pay utang'),'r'))},
   {sel:'#profB [data-a=pic]',text:T('To send them their list, tap {0}. Paid utang is left out.',k(T('Utang picture'),'w'))},
   {sel:'#profB .rec:first-child>button:first-child',text:T('Tap a record to see its items. You can also make a picture of just that day there.')}].filter(shown1),
@@ -1256,20 +1262,21 @@ const TOURS={
   {sel:'#salesB .tot',text:T('This is how much you sold today.')},
   {sel:'#salesB [data-a=past]',text:T('For the sales of other days, tap {0}',k(T('Past days'),'w'))},
   {sel:'#salesB [data-a=pic]',text:T('To save or send today’s sales, tap {0}',k(T('Sales picture'),'w'))}].filter(shown1)};
-const popTour={prof:'profD',pic:'picD',sales:'salesD'};
+const popTour={prof:'profD',done:'profD',pic:'picD',sales:'salesD'};
 function shown1(x){return document.querySelector(x.sel)?.getClientRects().length}
 // First visit to a pop-up page, once its slide-up has finished
 function visitPop(t){if(!seen()[t])setTimeout(()=>{if($(popTour[t]).open&&open.at(-1)===popTour[t])startTour(t)},350)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b)startTour(b.dataset.tour)});
 for(const id of Object.values(popTour))$(id).addEventListener('close',()=>{if(tour&&!tour.moving&&tour.host===$(id))endTour()});
 const seen=()=>load('t.tour',{}),markSeen=t=>save('t.tour',{...seen(),[t]:1});
-function visit(t){setTab(t);if(!seen()[t])startTour(t);else if(t==='set'&&!seen().inst)startTour('inst')}
-function startTour(name){if(tour)return;
+function visit(t){setTab(t);if(!seen()[t])startTour(t);else if(t==='set'&&!seen().inst)startTour('inst');else if(t==='owe'&&!seen().paid)startTour('paid')}
+function startTour(name){if(tour)return;if(name==='prof'&&!bal(person(pid)))name='done';
   if(popTour[name]){const steps=TOURS[name]();if(!steps.length)return;markSeen(name);$('toast').hidden=true;$(popTour[name]).scrollTop=0;tour={steps,i:0,real:null};return showStep()}
-  if(open.length||name==='inst'&&!shown1(instStep()))return;markSeen(name);if(name==='set'&&shown1(instStep()))markSeen('inst');$('toast').hidden=true;$('q').value='';cat='';drawList();drawPeople();$('shop').scrollTop=$('owe').scrollTop=$('set').scrollTop=0;
+  if(open.length||name==='inst'&&!shown1(instStep())||name==='paid'&&!shown1(paidStep()))return;markSeen(name);if(name==='set'&&shown1(instStep()))markSeen('inst');$('toast').hidden=true;$('q').value='';cat='';drawList();drawPeople();$('shop').scrollTop=$('owe').scrollTop=$('set').scrollTop=0;
   let real=null;
   if(name==='sell'){const it=found().find(i=>!weigh(i));if(!it)return toast(T('Add an item first, then tap ? again.'),null,4000);
     real=cart;tour={};cart=[];tall(false);drawCart();drawList();[...document.querySelectorAll('#list .add')].find(b=>b.dataset.id===it.id)?.classList.add('tourItem')}
+  if(name==='owe'&&shown1(paidStep()))markSeen('paid');
   tour={steps:TOURS[name](),i:0,real};showStep()}
 function clearStep(){document.querySelectorAll('.veil,.spot,.tip').forEach(e=>e.remove())}
 function endTour(){if(!tour)return;const {real}=tour;clearStep();clearTimeout(tour.wait);tour=null;if($('payD').open)$('payD').close();if(real){cart=real;drawCart();drawList()}}
