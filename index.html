@@ -84,6 +84,7 @@ header{grid-column:1/-1;background:var(--sign);color:#1d1a16;padding:12px 16px;b
 <button id="more" hidden>Show more items</button><div id="empty"><h2></h2></div></main>
 <main id="owe" hidden></main>
 <main id="set" hidden>
+<div role="group" id="instG" aria-labelledby="instL" hidden><b id="instL">Install the app</b><button id="instB" class="main">Install app</button><p class="hint">Puts Tindahan on your Home Screen, so you can open it like other apps.</p></div>
 <div role="group" id="sizeG" aria-labelledby="sizeL"><b id="sizeL">Text size</b><div class="row" id="sizes"><button data-size="0">Normal</button><button data-size="1" style="font-size:21px">Large</button></div></div>
 <div role="group" id="langG" aria-labelledby="langL"><b id="langL">Language</b><div class="row" id="langs"><button data-lang="tl" lang="fil">Tagalog</button><button data-lang="en" lang="en">English</button></div></div>
 <div role="group" id="backG" aria-labelledby="backH"><b id="backH">Backup</b><div class="row"><button id="backBtn">Save backup</button><label class="b">Restore<input id="restF" type="file" accept=".txt,.json,text/plain,application/json"></label></div><p class="hint" id="backL"></p></div>
@@ -169,7 +170,9 @@ dialog form{display:grid;gap:14px}dialog .main,.ends button,.pb>.row button{min-
 .err{color:var(--red);font-weight:600;margin:0}.err:empty{display:none}
 #prev{font-size:16px;max-height:150px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
 #toast{position:fixed;left:50%;translate:-50%;top:max(84px,calc(env(safe-area-inset-top) + 84px));display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:var(--r2);padding:8px 14px;width:max-content;max-width:calc(100vw - 32px);z-index:9}
-button.wide{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;font-size:20px;font-weight:700}button svg.pi{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+a.wide.main{background:var(--btn);color:#fff;border-radius:var(--r1);text-decoration:none}a.wide,button.wide{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;font-size:20px;font-weight:700}button svg.pi{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#instB{min-height:56px;font-size:20px}ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}ol.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;font-size:19px;line-height:1.5}ol.steps li:before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--sign);border:2px solid #1d1a16;display:grid;place-items:center;font-weight:700}
+.kb{display:inline-grid;place-items:center;width:38px;height:34px;border:1.5px solid var(--edge);border-radius:var(--r1);background:#fff;vertical-align:middle;margin:0 2px}.kb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.kb .d{fill:currentColor;stroke:none}
 #picP{background:var(--panel);border-radius:var(--r2);padding:14px;display:grid;place-items:center;min-height:180px}#picI{display:block;width:100%;max-width:300px}
 /* Save stays in view on small phones while the form scrolls behind it */
 #itemD,#persD{scroll-padding:80px 0 96px}#fSave,#pSave,#picS{position:sticky;bottom:max(14px,env(safe-area-inset-bottom));z-index:1;box-shadow:0 0 0 14px var(--bg)}
@@ -209,6 +212,7 @@ dialog #toast{top:auto;bottom:max(16px,env(safe-area-inset-bottom))}#toast{point
 <dialog id="pastD" aria-labelledby="pastH"><div class="ph"><button class="back" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button><h2 id="pastH" tabindex="-1" autofocus>Past days</h2></div><div class="pb" id="pastB"></div></dialog>
 <dialog id="dayD" aria-labelledby="dayH"><div class="ph"><button class="back" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button><h2 id="dayH" tabindex="-1" autofocus></h2></div><div class="pb" id="dayB"></div></dialog>
 <dialog id="picD" aria-labelledby="picH"><div class="ph"><button class="back" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button><h2 id="picH" tabindex="-1" autofocus></h2><button class="hq" data-tour="pic" aria-label="Show me how">?</button></div><div class="pb"><div id="picP"><p id="picW" class="hint">Making the picture…</p><img id="picI" alt="" hidden></div><button id="picS" class="main" disabled>Save or send</button></div></dialog>
+<dialog id="instD" aria-labelledby="instH"><div class="ph"><button class="back" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button><h2 id="instH" tabindex="-1" autofocus>Install app</h2></div><div class="pb" id="instS"></div></dialog>
 <dialog id="askD" aria-labelledby="askH"><div class="ph"><h2 id="askH" tabindex="-1" autofocus></h2></div><div class="pb"><div class="whois"><span id="askP"></span><p id="askT"></p></div><div class="row"><button data-close id="askN">No, go back</button><button class="main" id="askY"></button></div></div></dialog>
 <dialog id="restD" aria-labelledby="restH"><div class="ph"><h2 id="restH" tabindex="-1" autofocus>Restore this backup?</h2></div><div class="pb"><p id="restT"></p><p class="err" id="restE" role="alert"></p><div class="row"><button data-close>No, go back</button><button class="main" id="restY">Yes, restore</button></div></div></dialog>
 <dialog id="otherD" aria-labelledby="otherH"><div class="ph"><button class="back" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button><h2 id="otherH" tabindex="-1" autofocus>Other item</h2></div><div class="pb"><form id="custom" novalidate><label>Price (₱)<input id="amt" inputmode="decimal" autocomplete="off"></label><p class="err" id="amtE" role="alert"></p><button class="main">Add to order</button></form></div></dialog>
@@ -537,6 +541,25 @@ const TL={
  "{0} already paid some of this. Remove that payment first.": "May naibayad na si {0} para dito. Alisin muna ang bayad.",
  "Sale and its utang removed": "Naalis ang benta at ang utang nito",
  "Sale removed": "Naalis ang benta",
+ "Install the app": "I-install ang app",
+ "Install app": "I-install",
+ "Puts Tindahan on your Home Screen, so you can open it like other apps.": "Ilalagay ang Tindahan sa Home Screen, para mabuksan tulad ng ibang app.",
+ "To put this app on your Home Screen, tap {0}": "Para ilagay ang app sa Home Screen, pindutin ang {0}",
+ "Installed. Look for the yellow icon on your Home Screen.": "Na-install na. Hanapin ang dilaw na icon sa Home Screen.",
+ "Open in Chrome": "Buksan sa Chrome",
+ "Open this page in Chrome first. Apps can’t be installed from inside Messenger or Facebook.": "Buksan muna ito sa Chrome. Hindi makakapag-install mula sa loob ng Messenger o Facebook.",
+ "Open this page in Safari first. Apps can’t be installed from inside Messenger or Facebook.": "Buksan muna ito sa Safari. Hindi makakapag-install mula sa loob ng Messenger o Facebook.",
+ "Tap {0} at the corner of the screen.": "Pindutin ang {0} sa sulok ng screen.",
+ "Choose <b>Open in browser</b> or <b>Open in Safari</b>.": "Piliin ang <b>Open in browser</b> o <b>Open in Safari</b>.",
+ "In Safari, come back to Settings and tap <b>Install app</b> again.": "Sa Safari, bumalik sa Settings at pindutin ulit ang <b>I-install</b>.",
+ "Tap {0}, the Share button. If you don’t see it, tap {1} first.": "Pindutin ang {0}, ang Share button. Kung hindi makita, pindutin muna ang {1}.",
+ "Scroll down and tap <b>Add to Home Screen</b>.": "Mag-scroll pababa at pindutin ang <b>Add to Home Screen</b>.",
+ "Tap <b>Add</b>.": "Pindutin ang <b>Add</b>.",
+ "From now on, open Tindahan from the yellow icon. Install it before you write down any utang, because the icon starts with its own new list.": "Mula ngayon, sa dilaw na icon buksan ang Tindahan. Mag-install bago maglista ng utang, dahil may sarili at bagong listahan ang icon.",
+ "Tap {0} at the top right of Chrome.": "Pindutin ang {0} sa kanang itaas ng Chrome.",
+ "Tap <b>Install app</b> or <b>Add to Home screen</b>.": "Pindutin ang <b>Install app</b> o <b>Add to Home screen</b>.",
+ "Tap <b>Install</b>.": "Pindutin ang <b>Install</b>.",
+ "If the menu says <b>Open Tindahan</b>, it’s already installed. Look for the yellow icon in the list of all apps.": "Kung <b>Open Tindahan</b> ang nakasulat sa menu, naka-install na ito. Hanapin ang dilaw na icon sa listahan ng lahat ng app.",
  "Settings": "Settings",
  "Text size": "Laki ng letra",
  "Normal": "Karaniwan",
@@ -686,7 +709,7 @@ function setTab(t){tab=t;$('toast').hidden=true;mode=t==='list';const o=t==='owe
   $('tools').hidden=!mode;$('newBtn').hidden=t==='sell'||z;$('q').hidden=z;$('setH').hidden=$('set').hidden=!z;$('newBtn').textContent=o?T('Add person'):T('Add item');$('shop').hidden=o||z;$('owe').hidden=!o;
   $('q').value='';$('q').placeholder=T(t==='sell'?'Search an item':'Search');$('q').setAttribute('aria-label',T(o?'Search a name':'Search an item'));
   for(const [b,k] of [['tSell','sell'],['tList','list'],['tOwe','owe'],['tSet','set']])k===t?$(b).setAttribute('aria-current','page'):$(b).removeAttribute('aria-current');
-  $('shop').scrollTop=0;if(z)lastBackup();else $('set').scrollTop=0;drawList();drawPeople();drawDue()}
+  $('shop').scrollTop=0;if(z){lastBackup();drawInst()}else $('set').scrollTop=0;drawList();drawPeople();drawDue()}
 
 // Price list
 function found(){const w=norm($('q').value).split(/\s+/).filter(Boolean);
@@ -915,6 +938,24 @@ function dayPicture(p,t){const U=unpaid(p).filter(x=>day(x.l.at)===day(t));
 function salesPicture(t){const {S,sold,lines}=salesOf(t),M=new Map();for(const x of S)for(const [n,q,u,a] of x.items){const k=n+'|'+u,o=M.get(k)||[n,0,u,0];o[1]=+(o[1]+q).toFixed(3);o[3]+=a;M.set(k,o)}
   openPicture(T('Sales picture'),`sales-${isoDay(t)}`,{small:T('Sales'),title:dateOf(t,{weekday:'short',year:'numeric'}),rows:[...lines.map(([a,b])=>({n:a,a:String(b)})),{rule:1},{h:T('Items sold')},...[...M.values()].sort((a,b)=>b[3]-a[3]).map(([n,q,u,a])=>({q:qtyOf(q,u),n:own(n),a:peso(a)}))],foot:T('Total sold'),sub:many(S.length,'customer'),total:peso(sold)})}
 
+// Install. Chrome hands over its own install window; other phones get steps with the buttons drawn
+let instEv=null;
+const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,isDroid=/Android/.test(UA);
+const inApp=/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|; wv\)/.test(UA),installed=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const instStep=()=>({sel:'#instG',text:T('To put this app on your Home Screen, tap {0}',k(T('Install app'),'r'))});
+const drawInst=()=>{$('instG').hidden=installed()||!/^https?:$/.test(location.protocol)||!(instEv||isIOS||isDroid)};
+const KB=p=>`<span class="kb"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></span>`,dots=v=>KB([5,12,19].map(n=>`<circle class="d" cx="${v?12:n}" cy="${v?n:12}" r="2"/>`).join('')),SHARE=KB('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>');
+function instSteps(){const L=a=>`<ol class="steps">${a.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>`,H=x=>`<p class="hint">${x}</p>`;
+  $('instS').innerHTML=isIOS?inApp
+    ?`<p>${T('Open this page in Safari first. Apps can’t be installed from inside Messenger or Facebook.')}</p>`+L([T('Tap {0} at the corner of the screen.',dots()),T('Choose <b>Open in browser</b> or <b>Open in Safari</b>.'),T('In Safari, come back to Settings and tap <b>Install app</b> again.')])
+    :L([T('Tap {0}, the Share button. If you don’t see it, tap {1} first.',SHARE,dots()),T('Scroll down and tap <b>Add to Home Screen</b>.'),T('Tap <b>Add</b>.')])+H(T('From now on, open Tindahan from the yellow icon. Install it before you write down any utang, because the icon starts with its own new list.'))
+   :inApp?`<p>${T('Open this page in Chrome first. Apps can’t be installed from inside Messenger or Facebook.')}</p><a class="wide main" id="instC" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">${T('Open in Chrome')}</a>`
+    :L([T('Tap {0} at the top right of Chrome.',dots(1)),T('Tap <b>Install app</b> or <b>Add to Home screen</b>.'),T('Tap <b>Install</b>.')])+H(T('If the menu says <b>Open Tindahan</b>, it’s already installed. Look for the yellow icon in the list of all apps.'));
+  sheet('instD')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;drawInst()});
+addEventListener('appinstalled',()=>{instEv=null;$('instG').hidden=true;toast(T('Installed. Look for the yellow icon on your Home Screen.'),null,5000)});
+$('instB').onclick=async()=>{const e=instEv;if(!e)return instSteps();instEv=null;try{await e.prompt()}catch{instSteps()}};
+
 // Shown on Price list and Utang once a week has passed without a backup
 const dueBackup=()=>!demo&&(book.people.length||photos.size)&&Date.now()-Math.max(load('t.backup',0),load('t.first',Date.now()))>7*864e5;
 const dueHtml=()=>{const t=load('t.backup',0);return `<p>${t?T('It’s been {0} days since the last backup. If this phone is lost, the utang list goes with it.',Math.floor((Date.now()-t)/864e5)):T('You have no backup yet. If this phone is lost, the utang list goes with it.')}</p><button data-backup>${T('Save backup')}</button>`};
@@ -1052,7 +1093,8 @@ const TOURS={
   {sel:book.people.length?'#owe .owed,#owe .rows li:first-child':'#owe h2',text:T('See who owes you and how much. Tap a name to see the items or to pay.')},
   {sel:'#newBtn',text:T('For old utang in your notebook, tap {0}',k(T('Add person'),'d'))},
   {sel:'#tSell',up:1,text:T('For new utang, sell first, then tap {0} on the Pay page.',k(T('Utang'),'w'))}],
- set:()=>[
+ inst:()=>[instStep()].filter(shown1),
+ set:()=>[instStep(),
   {sel:'#sizeG',text:T('If the words are too small, tap {0}',k(T('Large'),'w'))},
   {sel:'#langG',text:T('Choose Tagalog or English here.')},
   {sel:'#backBtn',text:T('Tap this every week and send the file to family, in case this phone is lost.')},
@@ -1076,10 +1118,10 @@ function visitPop(t){if(!seen()[t])setTimeout(()=>{if($(popTour[t]).open&&open.a
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b)startTour(b.dataset.tour)});
 for(const id of Object.values(popTour))$(id).addEventListener('close',()=>{if(tour&&!tour.moving&&tour.host===$(id))endTour()});
 const seen=()=>load('t.tour',{}),markSeen=t=>save('t.tour',{...seen(),[t]:1});
-function visit(t){setTab(t);if(!seen()[t])startTour(t)}
+function visit(t){setTab(t);if(!seen()[t])startTour(t);else if(t==='set'&&!seen().inst)startTour('inst')}
 function startTour(name){if(tour)return;
   if(popTour[name]){const steps=TOURS[name]();if(!steps.length)return;markSeen(name);$('toast').hidden=true;$(popTour[name]).scrollTop=0;tour={steps,i:0,real:null};return showStep()}
-  if(open.length)return;markSeen(name);$('toast').hidden=true;$('q').value='';cat='';drawList();drawPeople();$('shop').scrollTop=$('owe').scrollTop=$('set').scrollTop=0;
+  if(open.length||name==='inst'&&!shown1(instStep()))return;markSeen(name);if(name==='set'&&shown1(instStep()))markSeen('inst');$('toast').hidden=true;$('q').value='';cat='';drawList();drawPeople();$('shop').scrollTop=$('owe').scrollTop=$('set').scrollTop=0;
   let real=null;
   if(name==='sell'){const it=found().find(i=>!weigh(i));if(!it)return toast(T('Add an item first, then tap ? again.'),null,4000);
     real=cart;tour={};cart=[];tall(false);drawCart();drawList();[...document.querySelectorAll('#list .add')].find(b=>b.dataset.id===it.id)?.classList.add('tourItem')}
