@@ -552,8 +552,9 @@ const TL={
  "Tap {0} at the corner of the screen.": "Pindutin ang {0} sa sulok ng screen.",
  "Choose <b>Open in browser</b> or <b>Open in Safari</b>.": "Piliin ang <b>Open in browser</b> o <b>Open in Safari</b>.",
  "In Safari, come back to Settings and tap <b>Install app</b> again.": "Sa Safari, bumalik sa Settings at pindutin ulit ang <b>I-install</b>.",
- "Tap {0}, the Share button. If you don’t see it, tap {1} first.": "Pindutin ang {0}, ang Share button. Kung hindi makita, pindutin muna ang {1}.",
- "Scroll down and tap <b>Add to Home Screen</b>.": "Mag-scroll pababa at pindutin ang <b>Add to Home Screen</b>.",
+ "Tap {0} at the bottom of the screen. If it isn’t there, scroll up a little or tap {1}.": "Pindutin ang {0} sa ibaba ng screen. Kung wala, mag-scroll nang kaunti pataas o pindutin ang {1}.",
+ "Don’t use the button beside the website address. It opens a different menu.": "Huwag ang button sa tabi ng website address. Ibang menu iyon.",
+ "Scroll down that menu and tap <b>Add to Home Screen</b>.": "Mag-scroll pababa sa menu at pindutin ang <b>Add to Home Screen</b>.",
  "Tap <b>Add</b>.": "Pindutin ang <b>Add</b>.",
  "From now on, open Tindahan from the yellow icon. Install it before you write down any utang, because the icon starts with its own new list.": "Mula ngayon, sa dilaw na icon buksan ang Tindahan. Mag-install bago maglista ng utang, dahil may sarili at bagong listahan ang icon.",
  "Tap {0} at the top right of Chrome.": "Pindutin ang {0} sa kanang itaas ng Chrome.",
@@ -948,7 +949,7 @@ const KB=p=>`<span class="kb"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</
 function instSteps(){const L=a=>`<ol class="steps">${a.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>`,H=x=>`<p class="hint">${x}</p>`;
   $('instS').innerHTML=isIOS?inApp
     ?`<p>${T('Open this page in Safari first. Apps can’t be installed from inside Messenger or Facebook.')}</p>`+L([T('Tap {0} at the corner of the screen.',dots()),T('Choose <b>Open in browser</b> or <b>Open in Safari</b>.'),T('In Safari, come back to Settings and tap <b>Install app</b> again.')])
-    :L([T('Tap {0}, the Share button. If you don’t see it, tap {1} first.',SHARE,dots()),T('Scroll down and tap <b>Add to Home Screen</b>.'),T('Tap <b>Add</b>.')])+H(T('From now on, open Tindahan from the yellow icon. Install it before you write down any utang, because the icon starts with its own new list.'))
+    :L([T('Tap {0} at the bottom of the screen. If it isn’t there, scroll up a little or tap {1}.',SHARE,dots()),T('Scroll down that menu and tap <b>Add to Home Screen</b>.'),T('Tap <b>Add</b>.')])+H(T('Don’t use the button beside the website address. It opens a different menu.'))+H(T('From now on, open Tindahan from the yellow icon. Install it before you write down any utang, because the icon starts with its own new list.'))
    :inApp?`<p>${T('Open this page in Chrome first. Apps can’t be installed from inside Messenger or Facebook.')}</p><a class="wide main" id="instC" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">${T('Open in Chrome')}</a>`
     :L([T('Tap {0} at the top right of Chrome.',dots(1)),T('Tap <b>Install app</b> or <b>Add to Home screen</b>.'),T('Tap <b>Install</b>.')])+H(T('If the menu says <b>Open Tindahan</b>, it’s already installed. Look for the yellow icon in the list of all apps.'));
   sheet('instD')}
