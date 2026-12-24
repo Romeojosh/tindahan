@@ -1,5 +1,5 @@
 // Opens from the saved copy when offline; fetches the newest version when online.
-const C='tindahan-v42',F=['./','photos.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='tindahan-v43',F=['./','config.js','photos.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tindahan-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;

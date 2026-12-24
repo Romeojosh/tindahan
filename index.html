@@ -85,9 +85,10 @@ header{grid-column:1/-1;background:var(--sign);color:#1d1a16;padding:12px 16px;b
 <main id="owe" hidden></main>
 <main id="set" hidden>
 <div role="group" id="instG" aria-labelledby="instL" hidden><b id="instL">Install the app</b><button id="instB" class="main">Install app</button><p class="hint">Puts Tindahan on your Home Screen, so you can open it like other apps.</p></div>
+<div role="group" id="syncG" aria-labelledby="syncL" hidden><b id="syncL">Shared list</b><div id="syncB"></div></div>
 <div role="group" id="sizeG" aria-labelledby="sizeL"><b id="sizeL">Text size</b><div class="row" id="sizes"><button data-size="0">Normal</button><button data-size="1" style="font-size:21px">Large</button></div></div>
 <div role="group" id="langG" aria-labelledby="langL"><b id="langL">Language</b><div class="row" id="langs"><button data-lang="tl" lang="fil">Tagalog</button><button data-lang="en" lang="en">English</button></div></div>
-<div role="group" id="backG" aria-labelledby="backH"><b id="backH">Backup</b><div class="row"><button id="backBtn">Save backup</button><label class="b">Restore<input id="restF" type="file" accept=".txt,.json,text/plain,application/json"></label></div><p class="hint" id="backL"></p></div>
+<div role="group" id="backG" aria-labelledby="backH"><b id="backH">Backup</b><div class="row"><button id="backBtn">Save backup</button><label class="b" id="restL">Restore<input id="restF" type="file" accept=".txt,.json,text/plain,application/json"></label></div><p class="hint" id="backL"></p></div>
 <div role="group" id="toolG" aria-labelledby="toolL"><b id="toolL">Price list tools</b><div class="row"><button id="bulkBtn">Add many items</button><button id="shareBtn">Send list</button></div></div>
 </main>
 <style>
@@ -171,6 +172,7 @@ dialog form{display:grid;gap:14px}dialog .main,.ends button,.pb>.row button{min-
 #prev{font-size:16px;max-height:150px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
 #toast{position:fixed;left:50%;translate:-50%;top:max(84px,calc(env(safe-area-inset-top) + 84px));display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:var(--r2);padding:8px 14px;width:max-content;max-width:calc(100vw - 32px);z-index:9}
 a.wide.main{background:var(--btn);color:#fff;border-radius:var(--r1);text-decoration:none}a.wide,button.wide{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;font-size:20px;font-weight:700}button svg.pi{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#syncB{display:grid;gap:8px}#syncB .main{min-height:56px;font-size:20px}.st{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:var(--r2);padding:12px 14px;font-size:18px;line-height:1.3}.st svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.st small{display:block;font-size:16px;color:#655e54}#set .row.one{grid-template-columns:1fr}#codeF{display:grid;gap:10px}
 #instB{min-height:56px;font-size:20px}ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}ol.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;font-size:19px;line-height:1.5}ol.steps li:before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--sign);border:2px solid #1d1a16;display:grid;place-items:center;font-weight:700}
 .kb{display:inline-grid;place-items:center;width:38px;height:34px;border:1.5px solid var(--edge);border-radius:var(--r1);background:#fff;vertical-align:middle;margin:0 2px}.kb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.kb .d{fill:currentColor;stroke:none}
 #picP{background:var(--panel);border-radius:var(--r2);padding:14px;display:grid;place-items:center;min-height:180px}#picI{display:block;width:100%;max-width:300px}
@@ -212,6 +214,7 @@ dialog #toast{top:auto;bottom:max(16px,env(safe-area-inset-bottom))}#toast{point
 <dialog id="pastD" aria-labelledby="pastH"><div class="ph"><button class="back" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button><h2 id="pastH" tabindex="-1" autofocus>Past days</h2></div><div class="pb" id="pastB"></div></dialog>
 <dialog id="dayD" aria-labelledby="dayH"><div class="ph"><button class="back" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button><h2 id="dayH" tabindex="-1" autofocus></h2></div><div class="pb" id="dayB"></div></dialog>
 <dialog id="picD" aria-labelledby="picH"><div class="ph"><button class="back" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button><h2 id="picH" tabindex="-1" autofocus></h2><button class="hq" data-tour="pic" aria-label="Show me how">?</button></div><div class="pb"><div id="picP"><p id="picW" class="hint">Making the picture…</p><img id="picI" alt="" hidden></div><button id="picS" class="main" disabled>Save or send</button></div></dialog>
+<dialog id="codeD" aria-labelledby="codeH"><div class="ph"><button class="back" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button><h2 id="codeH" tabindex="-1" autofocus>Family code</h2></div><div class="pb"><p style="margin:0;font-size:18px">Type the code from Romeo. You only do this once on this phone.</p><form id="codeF" novalidate><label>Family code<input id="codeI" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="72"></label><p class="hint">Any utang already on this phone will be added to the shared list.</p><p class="err" id="codeX" role="alert"></p><button class="main" id="codeS">Connect</button></form></div></dialog>
 <dialog id="instD" aria-labelledby="instH"><div class="ph"><button class="back" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Back</button><h2 id="instH" tabindex="-1" autofocus>Install app</h2></div><div class="pb" id="instS"></div></dialog>
 <dialog id="askD" aria-labelledby="askH"><div class="ph"><h2 id="askH" tabindex="-1" autofocus></h2></div><div class="pb"><div class="whois"><span id="askP"></span><p id="askT"></p></div><div class="row"><button data-close id="askN">No, go back</button><button class="main" id="askY"></button></div></div></dialog>
 <dialog id="restD" aria-labelledby="restH"><div class="ph"><h2 id="restH" tabindex="-1" autofocus>Restore this backup?</h2></div><div class="pb"><p id="restT"></p><p class="err" id="restE" role="alert"></p><div class="row"><button data-close>No, go back</button><button class="main" id="restY">Yes, restore</button></div></div></dialog>
@@ -220,7 +223,7 @@ dialog #toast{top:auto;bottom:max(16px,env(safe-area-inset-bottom))}#toast{point
 <form id="kgF" novalidate><label for="kgI" id="kgL">Other amount</label><div><input id="kgI" inputmode="decimal" autocomplete="off" placeholder="e.g. 2.5"><button>OK</button></div><p class="err" id="kgE" role="alert"></p></form>
 <button id="kgR" class="plain del">Remove from order</button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
-<script src="photos.js"></script>
+<script src="config.js"></script><script src="photos.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -541,6 +544,37 @@ const TL={
  "{0} already paid some of this. Remove that payment first.": "May naibayad na si {0} para dito. Alisin muna ang bayad.",
  "Sale and its utang removed": "Naalis ang benta at ang utang nito",
  "Sale removed": "Naalis ang benta",
+ "Shared list": "Pinagsamang listahan",
+ "Connect this phone": "Ikonekta ang cellphone",
+ "Both phones will show the same utang, sales and prices.": "Magiging pareho ang utang, benta at presyo sa dalawang cellphone.",
+ "Family code": "Family code",
+ "Type the code from Romeo. You only do this once on this phone.": "I-type ang code mula kay Romeo. Isang beses lang ito gagawin sa cellphone na ito.",
+ "Any utang already on this phone will be added to the shared list.": "Isasama sa pinagsamang listahan ang mga utang na nasa cellphone na ito.",
+ "Connect": "Ikonekta",
+ "Connecting…": "Kumokonekta…",
+ "That code isn’t right. Check it and try again.": "Mali ang code. Tingnan at subukan ulit.",
+ "No internet. Try again when you’re online.": "Walang internet. Subukan ulit kapag mayroon na.",
+ "Can’t connect right now. Please try again later.": "Hindi makakonekta ngayon. Subukan ulit mamaya.",
+ "Type the family code.": "I-type ang family code.",
+ "Connected. This phone now uses the shared list.": "Konektado na. Gamit na ng cellphone na ito ang pinagsamang listahan.",
+ "Up to date": "Updated na",
+ "Last synced {0}": "Huling update {0}",
+ "Updating…": "Ina-update…",
+ "No internet right now": "Walang internet ngayon",
+ "Keep going. {0} saved here will sync later.": "Tuloy lang. {0} na naka-save dito ang ipapadala mamaya.",
+ "The list will update when you’re back online.": "Mag-a-update ang listahan kapag may internet na.",
+ "Can’t reach the shared list": "Hindi maabot ang pinagsamang listahan",
+ "Your records are safe on this phone. We’ll keep trying.": "Ligtas ang mga tala sa cellphone na ito. Patuloy na susubukan.",
+ "Family code needed again": "Kailangan ulit ang family code",
+ "Your records are safe on this phone, but the other phone can’t see new ones.": "Ligtas ang mga tala rito, pero hindi makikita ng kabilang cellphone ang mga bago.",
+ "Type the code": "I-type ang code",
+ "Disconnect this phone": "Idiskonekta ang cellphone",
+ "Disconnect this phone?": "Idiskonekta ang cellphone?",
+ "The records stay on this phone, but it will stop sharing with the other one.": "Mananatili ang mga tala rito, pero hindi na ito magbabahagi sa kabilang cellphone.",
+ "Yes, disconnect": "Oo, idiskonekta",
+ "Paid too much": "Sobra ang bayad",
+ "Unnamed customer": "Customer na walang pangalan",
+ "This shows if both phones have the same list. Without internet, just keep selling. It updates by itself later.": "Dito makikita kung pareho ang listahan sa dalawang cellphone. Kung walang internet, magbenta lang. Kusa itong mag-a-update mamaya.",
  "Install the app": "I-install ang app",
  "Install app": "I-install",
  "Puts Tindahan on your Home Screen, so you can open it like other apps.": "Ilalagay ang Tindahan sa Home Screen, para mabuksan tulad ng ibang app.",
@@ -651,6 +685,8 @@ const TL={
  "people": "tao",
  "customer": "customer",
  "customers": "customer",
+ "record": "tala",
+ "records": "tala",
  "piece": "piraso",
  "pack": "pakete",
  "sachet": "sachet",
@@ -697,7 +733,7 @@ let items=load('t.items',[]),demo=false,cat='',shown=200,edit=null,cart=load('t.
 // Data
 // Prices are kept in this phone's browser. A failed save throws, so the form can say so.
 const editable=()=>true;
-const store=a=>{if(!demo)localStorage.setItem('t.items',JSON.stringify(a));items=a;changed()};
+const store=a=>{if(!demo)localStorage.setItem('t.items',JSON.stringify(a));items=a;changed();touched()};
 const put=async it=>store(items.filter(x=>x.id!==it.id).concat(it));
 const del=async id=>store(items.filter(x=>x.id!==id));
 function changed(){for(const l of cart){const it=items.find(x=>x.id===l.id);if(it)Object.assign(l,{name:it.name,price:it.price,unit:it.unit})}drawList();drawCart()}
@@ -710,7 +746,7 @@ function setTab(t){tab=t;$('toast').hidden=true;mode=t==='list';const o=t==='owe
   $('tools').hidden=!mode;$('newBtn').hidden=t==='sell'||z;$('q').hidden=z;$('setH').hidden=$('set').hidden=!z;$('newBtn').textContent=o?T('Add person'):T('Add item');$('shop').hidden=o||z;$('owe').hidden=!o;
   $('q').value='';$('q').placeholder=T(t==='sell'?'Search an item':'Search');$('q').setAttribute('aria-label',T(o?'Search a name':'Search an item'));
   for(const [b,k] of [['tSell','sell'],['tList','list'],['tOwe','owe'],['tSet','set']])k===t?$(b).setAttribute('aria-current','page'):$(b).removeAttribute('aria-current');
-  $('shop').scrollTop=0;if(z){lastBackup();drawInst()}else $('set').scrollTop=0;drawList();drawPeople();drawDue()}
+  $('shop').scrollTop=0;if(z){lastBackup();drawInst();drawSync()}else $('set').scrollTop=0;drawList();drawPeople();drawDue()}
 
 // Price list
 function found(){const w=norm($('q').value).split(/\s+/).filter(Boolean);
@@ -781,7 +817,7 @@ const blank=()=>({people:[],sales:[],pop:{}});
 let book={...blank(),...load('t.book',{})};
 for(const l of book.people.flatMap(p=>p.log))if(l.amt>0&&!l.items){const x=book.sales.find(x=>x.id===l.id);if(x)l.items=x.items}
 function commit(fn){const n=structuredClone(book);fn(n);n.sales=n.sales.filter(x=>x.at>Date.now()-31*864e5);
-  if(!demo)localStorage.setItem('t.book',JSON.stringify(n));book=n;drawPeople();if($('profD').open)drawProfile();drawSales()}
+  if(!demo)localStorage.setItem('t.book',JSON.stringify(n));book=n;drawPeople();if($('profD').open)drawProfile();drawSales();touched()}
 const FULL='Not saved. This phone’s storage may be full or blocked.';
 const undo=fn=>()=>{try{commit(fn)}catch{toast(T('Could not undo. Please check the record.'))}};
 const bal=p=>p.log.reduce((t,l)=>t+l.amt,0),person=(id,b=book)=>b.people.find(p=>p.id===id);
@@ -813,10 +849,11 @@ const face=p=>photos.get('p:'+p.id),initial=p=>esc([...p.name][0].toUpperCase())
 const avatar=(p,k='av')=>`<span class="${k}" aria-hidden="true">${face(p)?`<img src="${esc(face(p))}" alt="">`:initial(p)}</span>`;
 async function facePhoto(id,url){await savePhoto('p:'+id,url);drawPeople();if($('profD').open)drawProfile()}
 const row=(p,right)=>`<li><button class="p" data-p="${esc(p.id)}">${avatar(p)}<span class="t">${esc(p.name)}<small>${p.log.length?T('Last: {0}',esc(when(Math.max(...p.log.map(l=>l.at))))):T('No utang yet')}</small></span><span class="num">${right}</span></button></li>`;
+const balT=p=>{const b=bal(p);return b>0?peso(b):b<0?T('Paid too much'):T('Paid')};
 const byName=q=>book.people.filter(p=>norm(p.name).includes(norm(q)));
 function drawPeople(){if(tab!=='owe')return;const q=$('q').value,f=byName(q).sort((a,b)=>bal(b)-bal(a)||a.name.localeCompare(b.name)),n=book.people.filter(p=>bal(p)>0).length;
-  $('owe').innerHTML=!book.people.length?`<h2 style="font-size:28px;margin:22px 0 8px">${T('No utang yet')}</h2><p class="hint" style="font-size:18px">${T('When a customer can’t pay now, tap <b>Utang</b> on the Pay page and choose their name. For old utang, tap <b>Add person</b>.')}</p>`
-   :`${dueBackup()?`<div class="due">${dueHtml()}</div>`:''}<div class="owed"><span>${T(n===1?'{0} person owes you':'{0} people owe you',n)}</span><span class="num">${peso(book.people.reduce((t,p)=>t+bal(p),0))}</span></div><ul class="rows">${f.map(p=>row(p,bal(p)?peso(bal(p)):T('Paid'))).join('')||`<li><p>${T('No one with that name.')}</p></li>`}</ul>`}
+  $('owe').innerHTML=syncNote()+(!book.people.length?`<h2 style="font-size:28px;margin:22px 0 8px">${T('No utang yet')}</h2><p class="hint" style="font-size:18px">${T('When a customer can’t pay now, tap <b>Utang</b> on the Pay page and choose their name. For old utang, tap <b>Add person</b>.')}</p>`
+   :`${dueBackup()?`<div class="due">${dueHtml()}</div>`:''}<div class="owed"><span>${T(n===1?'{0} person owes you':'{0} people owe you',n)}</span><span class="num">${peso(book.people.reduce((t,p)=>t+Math.max(0,bal(p)),0))}</span></div><ul class="rows">${f.map(p=>row(p,balT(p))).join('')||`<li><p>${T('No one with that name.')}</p></li>`}</ul>`)}
 const PI='<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15.500 9h.01"/></svg>';
 let pid=null,amtPay=false,persId=null;
 const many=(n,a,b=a+'s')=>`${n} ${T(n===1?a:b)}`;
@@ -828,8 +865,8 @@ const rec=(id,title,sub,num,items,owed,cls='',extra='')=>{const o=openRec===id,s
 // Opens or closes a receipt row, then redraws the list it is in
 const toggleRec=(b,draw)=>{const id=b.dataset.o,box=b.closest('.pb');openRec=openRec===id?null:id;draw();[...box.querySelectorAll('[data-o]')].find(x=>x.dataset.o===id)?.focus({preventScroll:true})};
 function drawProfile(){const p=person(pid);if(!p)return $('profD').close();const b=bal(p),owes=new Set(unpaid(p).map(x=>day(x.l.at)));$('profH').textContent=p.name;
-  $('profB').innerHTML=`<div class="whois">${avatar(p,'big')}<div><small>${T(b?'Owes you':'All paid')}</small><div class="num">${peso(b)}</div>${p.tel?`<a href="tel:${esc(p.tel.replace(/[^+\d]/g,''))}">${esc(p.tel)}</a>`:''}</div></div>
-   <div class="row"><button class="main" data-a="pay"${b?'':' disabled'}>${T('Pay utang')}</button><button data-a="add">${T('Add utang')}</button></div>${b?`<button class="wide" data-a="pic">${PI}${T('Utang picture')}</button>`:''}
+  $('profB').innerHTML=`<div class="whois">${avatar(p,'big')}<div><small>${T(b>0?'Owes you':b<0?'Paid too much':'All paid')}</small><div class="num">${peso(Math.abs(b))}</div>${p.tel?`<a href="tel:${esc(p.tel.replace(/[^+\d]/g,''))}">${esc(p.tel)}</a>`:''}</div></div>
+   <div class="row"><button class="main" data-a="pay"${b>0?'':' disabled'}>${T('Pay utang')}</button><button data-a="add">${T('Add utang')}</button></div>${b>0?`<button class="wide" data-a="pic">${PI}${T('Utang picture')}</button>`:''}
    ${p.log.length?`<div class="recs">${[...p.log].sort((x,y)=>y.at-x.at).map(l=>rec(l.id,esc(when(l.at)),l.amt<0?T('Payment'):l.items?count(l.items):esc(l.note||'Utang'),(l.amt<0?'−':'+')+peso(Math.abs(l.amt)),l.items,l.amt,l.amt<0?'pd':'',owes.has(day(l.at))&&l.amt>0?`<div class="rp"><button data-a="daypic" data-t="${l.at}">${PI}${T('Picture of this day')}</button></div>`:'')).join('')}</div>`:''}<button class="plain" data-a="edit">${T('Edit photo, name or number')}</button>`}
 function openProfile(id){pid=id;openRec=null;drawProfile();sheet('profD');if(bal(person(id)))visitPop('prof')}
 $('owe').onclick=e=>{const b=e.target.closest('[data-p]');if(b)openProfile(b.dataset.p)};
@@ -939,6 +976,108 @@ function dayPicture(p,t){const U=unpaid(p).filter(x=>day(x.l.at)===day(t));
 function salesPicture(t){const {S,sold,lines}=salesOf(t),M=new Map();for(const x of S)for(const [n,q,u,a] of x.items){const k=n+'|'+u,o=M.get(k)||[n,0,u,0];o[1]=+(o[1]+q).toFixed(3);o[3]+=a;M.set(k,o)}
   openPicture(T('Sales picture'),`sales-${isoDay(t)}`,{small:T('Sales'),title:dateOf(t,{weekday:'short',year:'numeric'}),rows:[...lines.map(([a,b])=>({n:a,a:String(b)})),{rule:1},{h:T('Items sold')},...[...M.values()].sort((a,b)=>b[3]-a[3]).map(([n,q,u,a])=>({q:qtyOf(q,u),n:own(n),a:peso(a)}))],foot:T('Total sold'),sub:many(S.length,'customer'),total:peso(sold)})}
 
+// ---- Shared list (Supabase). The phone always saves here first, then sends and fetches when there is internet.
+// syn.rows = each record as last agreed with the server. syn.out = what this phone still has to send, with when it changed.
+const SY=window.SYNC||{},canSync=()=>!!(SY.url&&SY.key),TABLES=['items','people','utang_entries','sales'],KEEP=31*864e5;
+let auth=load('t.auth',null),syn=load('t.sync',null),syncAt=load('t.syncAt',0),syncErr='',syncing=null,syncT;
+const freshSync=()=>({rows:{},out:{},gone:{},cur:'',first:1});
+const saveSync=()=>{save('t.sync',syn)};
+const waiting=()=>syn?Object.keys(syn.out).length:0;
+const canon={items:r=>({id:r.id,name:r.name,price:r.price,unit:r.unit||'piece',cat:r.cat||'',aka:r.aka||''}),people:r=>({id:r.id,name:r.name,tel:r.tel||''}),
+  utang_entries:r=>({id:r.id,person_id:r.person_id,at:r.at,amount:r.amount,note:r.note||'',items:r.items||null}),sales:r=>({id:r.id,at:r.at,total:r.total,owed:r.owed||0,who:r.who||null,items:r.items||[]})};
+function rowsNow(){const R=new Map(),add=(t,r)=>R.set(t+'|'+r.id,JSON.stringify(canon[t](r)));
+  for(const i of items)add('items',i);
+  for(const p of book.people){add('people',p);for(const l of p.log)add('utang_entries',{...l,person_id:p.id,amount:l.amt})}
+  for(const x of book.sales)add('sales',x);return R}
+// Compares what is on the phone with what the server has, and notes the differences
+function track(){if(!syn||demo||syn.first)return;const now=Date.now(),R=rowsNow();
+  for(const [k,j] of R){const o=syn.out[k];if(syn.rows[k]===j)delete syn.out[k];else if(!o||o.d||o.j!==j)syn.out[k]={t:now,j}}
+  for(const k of Object.keys(syn.rows))if(!R.has(k)){const r=JSON.parse(syn.rows[k]);
+    if(k.startsWith('sales|')&&r.at<now-KEEP+36e5){delete syn.rows[k];delete syn.out[k];continue} // only aged off this phone
+    if(k.startsWith('people|'))syn.gone[r.id]=syn.rows[k];
+    if(!syn.out[k]?.d)syn.out[k]={t:now,j:syn.rows[k],d:1}}
+  for(const k of Object.keys(syn.out))if(!R.has(k)&&!(k in syn.rows))delete syn.out[k];
+  saveSync()}
+function touched(){if(!syn||demo)return;track();clearTimeout(syncT);syncT=setTimeout(sync,1200)}
+class NeedCode extends Error{}
+class NoNet extends Error{}
+async function token(body,type){const r=await call('/auth/v1/token?grant_type='+type,{method:'POST',body:JSON.stringify(body)});
+  if([400,401,403,422].includes(r.status))throw new NeedCode;if(!r.ok)throw Error(r.status);const o=await r.json();
+  auth={a:o.access_token,r:o.refresh_token,x:Date.now()+o.expires_in*1000};save('t.auth',auth)}
+const call=(path,o={},bearer)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),25e3);
+  return fetch(SY.url.replace(/\/$/,'')+path,{...o,signal:c.signal,cache:'no-store',headers:{apikey:SY.key,'Content-Type':'application/json',...(bearer&&{Authorization:'Bearer '+bearer}),...o.headers}}).catch(()=>{throw new NoNet}).finally(()=>clearTimeout(t))};
+async function api(path,o){if(auth.x<Date.now()+6e4){auth=load('t.auth',auth);if(auth.x<Date.now()+6e4)await token({refresh_token:auth.r},'refresh_token')}
+  let r=await call(path,o,auth.a);if(r.status===401){await token({refresh_token:auth.r},'refresh_token');r=await call(path,o,auth.a)}
+  if(!r.ok)throw Error(r.status);return r}
+// Utang entries are fetched before people, so an entry never arrives ahead of its person
+async function pull(){const got=[],from=syn.cur?new Date(Date.parse(syn.cur)-12e4).toISOString():'';
+  for(const t of ['utang_entries','people','sales','items'])for(let off=0;;off+=1000){
+    const q=`/rest/v1/${t}?select=*&order=synced_at.asc,id.asc&limit=1000&offset=${off}`+(from?`&synced_at=gte.${encodeURIComponent(from)}`:'')+(t==='sales'?`&at=gte.${Date.now()-KEEP}`:'');
+    const a=await(await api(q)).json();for(const r of a)got.push([t,r]);if(a.length<1000)break}
+  return got}
+function apply(got){const first=syn.first,was={i:JSON.stringify(items),b:JSON.stringify(book)},old={syn:JSON.stringify(syn)};
+  if(!first)track();
+  const M={items:new Map(items.map(i=>[i.id,i])),people:new Map(book.people.map(p=>[p.id,{id:p.id,name:p.name,tel:p.tel||''}])),utang_entries:new Map(book.people.flatMap(p=>p.log.map(l=>[l.id,{...l,person_id:p.id,amount:l.amt}]))),sales:new Map(book.sales.map(x=>[x.id,x]))};
+  let cur=syn.cur;
+  for(const [t,r] of got){if(!cur||Date.parse(r.synced_at)>Date.parse(cur))cur=r.synced_at;
+    const k=t+'|'+r.id,c=canon[t](r),j=JSON.stringify(c),o=syn.out[k];
+    if(!r.deleted&&syn.rows[k]===j&&!o)continue;
+    if(o&&o.t>r.changed_at&&!(!o.d&&o.j===j))continue; // this phone's change is newer and will be sent
+    delete syn.out[k];
+    if(r.deleted){M[t].delete(r.id);delete syn.rows[k];if(t==='people')syn.gone[r.id]=j}
+    else{M[t].set(r.id,c);syn.rows[k]=j;if(t==='people')delete syn.gone[r.id]}}
+  // A phone joining an existing list drops built-in items the list no longer has
+  if(first&&got.some(([t,r])=>t==='items'&&!r.deleted))for(const id of [...M.items.keys()])if(id.startsWith('s-')&&!(('items|'+id) in syn.rows))M.items.delete(id);
+  // Utang for someone the other phone removed: bring the person back, never lose the utang
+  for(const l of M.utang_entries.values())if(!M.people.has(l.person_id)){const g=syn.gone[l.person_id];M.people.set(l.person_id,g?JSON.parse(g):{id:l.person_id,name:T('Unnamed customer'),tel:''})}
+  // The same name added on both phones is one person
+  const by=new Map(),move={};
+  for(const p of [...M.people.values()].sort((a,b)=>a.id<b.id?-1:1)){const n=norm(p.name),k=by.get(n);if(!k){by.set(n,{...p});continue}move[p.id]=k.id;if(!k.tel)k.tel=p.tel}
+  const people=[...by.values()].map(p=>({id:p.id,name:p.name,tel:p.tel,log:[]})),at=new Map(people.map(p=>[p.id,p]));
+  for(const l of M.utang_entries.values())at.get(move[l.person_id]||l.person_id).log.push({id:l.id,at:l.at,amt:l.amount,note:l.note||'',...(l.items&&{items:l.items})});
+  for(const p of people)p.log.sort((a,b)=>a.at-b.at);
+  const nb={...book,people,sales:[...M.sales.values()].filter(x=>x.at>Date.now()-KEEP).map(x=>({id:x.id,at:x.at,total:x.total,owed:x.owed,items:x.items,...(x.who&&{who:x.who})})).sort((a,b)=>a.at-b.at)},ni=[...M.items.values()];
+  const I=JSON.stringify(ni),B=JSON.stringify(nb);
+  try{localStorage.setItem('t.items',I);localStorage.setItem('t.book',B)}catch(e){try{localStorage.setItem('t.items',was.i);localStorage.setItem('t.book',was.b)}catch{}syn=JSON.parse(old.syn);throw e}
+  syn.cur=cur;syn.first=0;
+  for(const [a,b] of Object.entries(move)){const f=photos.get('p:'+a);if(f&&!photos.get('p:'+b))savePhoto('p:'+b,f).catch(()=>{});if(pid===a)pid=b}
+  if(I!==was.i||B!==was.b){items=ni;book=nb;changed();if($('profD').open)drawProfile();drawSales()}
+  track()}
+async function push(){for(const t of TABLES)for(;;){
+    const ks=Object.keys(syn.out).filter(k=>k.startsWith(t+'|')).slice(0,500);if(!ks.length)break;const sent=ks.map(k=>[k,{...syn.out[k]}]);
+    await api(`/rest/v1/${t}?on_conflict=user_id,id`,{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(sent.map(([,o])=>({...JSON.parse(o.j),deleted:!!o.d,changed_at:o.t})))});
+    for(const [k,o] of sent){if(o.d)delete syn.rows[k];else syn.rows[k]=o.j;const n=syn.out[k];if(n&&n.t===o.t&&n.j===o.j&&!n.d===!o.d)delete syn.out[k]}
+    track()}}
+function sync(){if(!auth||!syn||demo||tour||!canSync())return Promise.resolve();if(syncing)return syncing;
+  const run=async()=>{try{apply(await pull());await push();syncErr='';syncAt=Date.now();save('t.syncAt',syncAt)}
+    catch(e){if(e instanceof NeedCode){auth=null;save('t.auth',null);syncErr='code'}else syncErr=e instanceof NoNet?'net':'server'}};
+  syncing=(navigator.locks?navigator.locks.request('tindahan-sync',{ifAvailable:true},l=>l&&run()):run()).finally(()=>{syncing=null;drawSync()});drawSync();return syncing}
+const OKI='<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/></svg>',WAITI='<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/></svg>';
+const stBox=(i,b,s)=>`<div class="st" role="status">${i}<div><b>${b}</b>${s?`<small>${s}</small>`:''}</div></div>`;
+function syncBox(){const n=waiting();
+  if(syn&&!auth)return stBox(WAITI,T('Family code needed again'),T('Your records are safe on this phone, but the other phone can’t see new ones.'));
+  if(syncErr==='net')return stBox(WAITI,T('No internet right now'),n?T('Keep going. {0} saved here will sync later.',many(n,'record')):T('The list will update when you’re back online.'));
+  if(syncErr)return stBox(WAITI,T('Can’t reach the shared list'),T('Your records are safe on this phone. We’ll keep trying.'));
+  if(!syncAt||syncing&&n)return stBox(WAITI,T('Updating…'),'');
+  return stBox(OKI,T('Up to date'),T('Last synced {0}',when(syncAt)))}
+function drawSync(){$('syncG').hidden=!canSync();if(!canSync())return;
+  $('syncB').innerHTML=syn&&auth?syncBox()+`<button class="plain del" data-s="off">${T('Disconnect this phone')}</button>`:syn?syncBox()+`<button class="main" data-s="on">${T('Type the code')}</button>`:`<button class="main" data-s="on">${T('Connect this phone')}</button><p class="hint">${T('Both phones will show the same utang, sales and prices.')}</p>`;
+  $('restL').hidden=!!syn;$('restL').parentElement.classList.toggle('one',!!syn); // an old backup must not undo what the other phone wrote
+  drawPeople()}
+const syncNote=()=>syn&&canSync()&&(!auth||syncErr&&waiting())?`<div style="margin-bottom:14px">${syncBox()}</div>`:'';
+$('syncB').onclick=e=>{const a=e.target.closest('[data-s]')?.dataset.s;if(a==='on'){$('codeI').value='';$('codeX').textContent='';sheet('codeD');$('codeI').focus()}
+  if(a==='off')ask(T('Disconnect this phone?'),T('The records stay on this phone, but it will stop sharing with the other one.'),T('Yes, disconnect'),()=>{const t=auth?.a;auth=syn=null;syncAt=0;syncErr='';for(const k of ['t.auth','t.sync','t.syncAt'])localStorage.removeItem(k);if(t)call('/auth/v1/logout?scope=local',{method:'POST'},t).catch(()=>{});drawSync()})};
+$('codeF').onsubmit=async e=>{e.preventDefault();const b=$('codeS'),c=$('codeI').value.trim(),er=t=>$('codeX').textContent=t;if(b.disabled)return;if(!c)return er(T('Type the family code.'));
+  b.disabled=true;b.textContent=T('Connecting…');er('');
+  try{const low=c.toLowerCase().replace(/\s+/g,'-');try{await token({email:SY.email,password:c},'password')}catch(x){if(!(x instanceof NeedCode)||low===c)throw x;await token({email:SY.email,password:low},'password')}
+    if(!syn)syn=freshSync();syncErr='';saveSync();await sync();$('codeD').close();if(!syncErr)toast(T('Connected. This phone now uses the shared list.'),null,4000)}
+  catch(x){er(x instanceof NeedCode?T('That code isn’t right. Check it and try again.'):x instanceof NoNet?T('No internet. Try again when you’re online.'):T('Can’t connect right now. Please try again later.'))}
+  b.disabled=false;b.textContent=T('Connect');drawSync()};
+// If this phone's saved list was lost or damaged, fetch it again instead of telling the server everything was removed
+function startSync(){if(syn){const bad=k=>{try{return !JSON.parse(localStorage.getItem(k))}catch{return true}};if(bad('t.items')||bad('t.book')&&Object.keys(syn.rows).some(k=>/^(people|sales|utang)/.test(k)))syn=freshSync()}
+  drawSync();sync();addEventListener('online',()=>sync());addEventListener('offline',()=>{if(auth){syncErr='net';drawSync()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},3e4)}
+
 // Install. Chrome hands over its own install window; other phones get steps with the buttons drawn
 let instEv=null;
 const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,isDroid=/Android/.test(UA);
@@ -958,7 +1097,7 @@ addEventListener('appinstalled',()=>{instEv=null;$('instG').hidden=true;toast(T(
 $('instB').onclick=async()=>{const e=instEv;if(!e)return instSteps();instEv=null;try{await e.prompt()}catch{instSteps()}};
 
 // Shown on Price list and Utang once a week has passed without a backup
-const dueBackup=()=>!demo&&(book.people.length||photos.size)&&Date.now()-Math.max(load('t.backup',0),load('t.first',Date.now()))>7*864e5;
+const dueBackup=()=>!demo&&!(auth&&syncAt>Date.now()-7*864e5)&&(book.people.length||photos.size)&&Date.now()-Math.max(load('t.backup',0),load('t.first',Date.now()))>7*864e5;
 const dueHtml=()=>{const t=load('t.backup',0);return `<p>${t?T('It’s been {0} days since the last backup. If this phone is lost, the utang list goes with it.',Math.floor((Date.now()-t)/864e5)):T('You have no backup yet. If this phone is lost, the utang list goes with it.')}</p><button data-backup>${T('Save backup')}</button>`};
 function drawDue(){const d=document.querySelector('#shop .due');d.hidden=!mode||!dueBackup();if(!d.hidden)d.innerHTML=dueHtml()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-backup]'))$('backBtn').click()});
@@ -1096,6 +1235,7 @@ const TOURS={
   {sel:'#tSell',up:1,text:T('For new utang, sell first, then tap {0} on the Pay page.',k(T('Utang'),'w'))}],
  inst:()=>[instStep()].filter(shown1),
  set:()=>[instStep(),
+  {sel:'#syncG',text:T('This shows if both phones have the same list. Without internet, just keep selling. It updates by itself later.')},
   {sel:'#sizeG',text:T('If the words are too small, tap {0}',k(T('Large'),'w'))},
   {sel:'#langG',text:T('Choose Tagalog or English here.')},
   {sel:'#backBtn',text:T('Tap this every week and send the file to family, in case this phone is lost.')},
@@ -1162,6 +1302,7 @@ $('langs').onclick=e=>{const l=e.target.dataset.lang;if(!l)return;save('t.lang',
 if(!load('t.first',0))save('t.first',Date.now());
 setLang(lang);status();setTab('sell');drawCart();
 if(!seen().sell)ask(T('First time here?'),T('We’ll show you how to sell. It’s only practice and nothing is saved. It takes about a minute.'),T('Teach me'),()=>setTimeout(()=>startTour('sell'),250),'',T('Not now'),()=>{markSeen('sell');toast(T('Need help later? Tap ? at the top.'),null,4000)});
+startSync();
 navigator.storage?.persist?.().catch(()=>{});
 if(location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
