@@ -1304,10 +1304,22 @@ if(!load('t.seed',0))try{const have=new Set(items.map(i=>norm(i.name)));
   store(items.concat(STORE.filter(([n,,,,a])=>!have.has(norm(n))&&!(a&&have.has(norm(a)))).map(([name,p,unit,cat,aka],i)=>({id:slug(name),name,price:p*100,unit,cat,aka}))));localStorage.setItem('t.seed','1')}catch{}
 $('langs').onclick=e=>{const l=e.target.dataset.lang;if(!l)return;save('t.lang',l);setLang(l);status();setTab(tab);drawCart();lastBackup()};
 if(!load('t.first',0))save('t.first',Date.now());
-setLang(lang);status();setTab('sell');drawCart();
+let back='sell';try{back=sessionStorage.getItem('t.back')||back;sessionStorage.removeItem('t.back')}catch{}
+setLang(lang);status();setTab(['list','owe'].includes(back)?back:'sell');drawCart();
 if(!seen().sell)ask(T('First time here?'),T('We’ll show you how to sell. It’s only practice and nothing is saved. It takes about a minute.'),T('Teach me'),()=>setTimeout(()=>startTour('sell'),250),'',T('Not now'),()=>{markSeen('sell');toast(T('Need help later? Tap ? at the top.'),null,4000)});
 startSync();
 navigator.storage?.persist?.().catch(()=>{});
-if(location.protocol==='https:')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+// Updates. A new version downloads by itself, then the app reloads into it only when nobody is using it:
+// no order, no open page or tutorial, no Undo showing, nothing typed, and no tap in the last 15 seconds.
+let lastTap=0,newVer=false,swReg=null,looked=0;
+for(const ev of ['pointerdown','keydown','input'])addEventListener(ev,()=>lastTap=Date.now(),true);
+const resting=()=>!cart.length&&!tour&&!syncing&&tab!=='set'&&!$('q').value&&$('toast').hidden&&!document.querySelector('dialog[open]')&&!document.hidden&&Date.now()-lastTap>15e3;
+function tryUpdate(){if(!newVer||!resting())return;newVer=false;try{sessionStorage.setItem('t.back',tab)}catch{}location.reload()}
+function lookForUpdate(){if(swReg&&navigator.onLine&&Date.now()-looked>6e4){looked=Date.now();swReg.update().catch(()=>{})}}
+if(location.protocol==='https:'&&navigator.serviceWorker){const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){newVer=true;tryUpdate()}});
+  navigator.serviceWorker.register('sw.js').then(g=>{swReg=g;looked=Date.now()}).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tryUpdate();lookForUpdate()}});
+  setInterval(()=>{tryUpdate();if(!document.hidden&&Date.now()-looked>18e5)lookForUpdate()},5e3)}
 }
 </script></body></html>
